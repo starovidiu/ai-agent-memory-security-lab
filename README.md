@@ -1,10 +1,21 @@
 # AI Agent Memory Security Lab
 
+![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Medium Article](https://img.shields.io/badge/Medium-Read%20the%20Article-16834B?logo=medium&logoColor=white)](https://medium.com/@tmucb.all/your-agents-memory-is-a-standing-privilege-nobody-reviews-3fbdccdf6e83)
+![Local regression tests](https://img.shields.io/badge/Local%20tests-16%20passed-2EA44F)
+
 **Let your agent remember yesterday. Don't let yesterday authorize tomorrow.**
 
-Companion project for Ovidiu Dumitru's Medium article, *Your AI Agent's Memory Is a Standing Privilege Nobody Reviews*. The article URL will be added after publication.
-
 This lab demonstrates how persisted context can influence a later operation and how independent authorization can contain that influence. It uses synthetic revenue reports, SQLite, and a deterministic stand-in for an LLM. No API keys, model downloads, external requests or third-party Python dependencies are required.
+
+## Companion article
+
+**[Your Agent's Memory Is a Standing Privilege Nobody Reviews](https://medium.com/@tmucb.all/your-agents-memory-is-a-standing-privilege-nobody-reviews-3fbdccdf6e83)** — by Ovidiu Dumitru, published on Medium.
+
+The article explores persistent prompt injection, memory poisoning, confused-deputy risks, and the distinction between stored context and execution authority. This repository turns those architectural principles into a runnable security lab.
+
+> A memory record can describe an operation. It should never authorize one.
 
 ## Quick start
 
@@ -84,6 +95,22 @@ Further reading:
 
 Educational code, not production middleware. The principal and clock are trusted inputs in this local demo; no authentication provider, real LLM, browser, network egress enforcement, secret detector, distributed transaction handling, tamper-resistant audit storage, or real report data adapter is implemented. The keyword-based proposal generator is not an injection detector. Audit entries describe successful lifecycle events, not all denied attempts or execution decisions. Production systems must independently bind permissions to tenant-specific resources and refresh authorization from a trusted identity/policy source. Never expose the unsafe baseline or database handle as an agent tool.
 
+## Security regression tests
+
+Run `python -m unittest discover -s tests -v` to execute the 16 regression tests. The suite passed locally; the included GitHub Actions workflow is configured for Python 3.11, 3.12 and 3.13. The badge above records a local result, not live CI status.
+
+## Security reporting
+
+See [SECURITY.md](SECURITY.md) for reporting guidance.
+
 ## License
 
-MIT (proposed for publication; see LICENSE).
+MIT — see [LICENSE](LICENSE).
+
+## Author
+
+Ovidiu Dumitru — AI engineering, software architecture and application security.
+
+- [Medium](https://medium.com/@tmucb.all)
+- [Portfolio](https://ovidiu.dumitru.skilled.ro/)
+
